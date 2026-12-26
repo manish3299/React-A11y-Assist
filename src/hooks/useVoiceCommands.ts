@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { runVoiceCommand } from '../config/voiceCommands';
 
 export function useVoiceCommands() {
   useEffect(() => {
@@ -20,14 +21,7 @@ export function useVoiceCommands() {
       for (let i = event.resultIndex; i < event.results.length; i++) {
         transcript += event.results[i][0].transcript;
       }
-      transcript = transcript.trim().toLowerCase();
-      console.log('Voice Command:', transcript);
-
-      if (transcript.includes('increase font size')) {
-        document.body.style.fontSize = 'larger';
-      } else if (transcript.includes('reset font size')) {
-        document.body.style.fontSize = '';
-      }
+      runVoiceCommand(transcript);
     };
 
     recognition.onerror = (event: any) => {

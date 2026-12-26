@@ -139,17 +139,19 @@ export default function ButtonDemo() {
 **5. Voice Commands with useVoiceCommands**
 
 ```javascript
-import useVoiceCommands from 'react-a11y-assist/hooks/useVoiceCommands';
+import { useVoiceCommands } from './hooks/useVoiceCommands';
 
 export default function VoiceDemo() {
-  useVoiceCommands({
-    hello: () => alert('Hello there!'),
-    goodbye: () => alert('Goodbye!'),
-  });
+  useVoiceCommands();
 
-  return <p>Say "hello" or "goodbye" to trigger commands</p>;
+  return <p>Say "increase font size" or "reset font size".</p>;
 }
 ```
+
+The hook uses the [voice command configuration](src/config/voiceCommands.ts).
+To add a command, pair a lowercase phrase with a `run` function. Matching ignores
+case and accepts a phrase within a longer sentence. Only the first matching
+entry runs, so put more specific phrases first.
 
 ## 🧪 Testing
 
